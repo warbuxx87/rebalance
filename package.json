@@ -1,0 +1,22 @@
+{
+  "name": "rebalance",
+  "version": "1.0.0",
+  "description": "interexchange wallet rebalancer",
+  "main": "balance.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@bitbucket.org/project-alkemi/rebalance.git"
+  },
+  "author": "Ryan Breen",
+  "license": "UNLICENSED",
+  "homepage": "https://bitbucket.org/project-alkemi/rebalance#readme",
+  "dependencies": {
+    "ansicolor": "^1.1.71",
+    "as-table": "^1.0.31",
+    "ccxt": "^1.10.981",
+    "ololog": "^1.1.84"
+  }
+}
