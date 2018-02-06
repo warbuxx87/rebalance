@@ -16,7 +16,7 @@ let sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms))
 
 const enableRateLimit = true
 
-async function balance() {
+async function exchangeBalances() {
 
   try {
 
@@ -64,8 +64,8 @@ async function balance() {
   }
 }
 
-//print exchange balances
-balance()
+//get all exchange balances
+exchangeBalances()
 
 
 // check wallet balance on ethereum
