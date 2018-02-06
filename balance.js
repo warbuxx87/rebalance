@@ -1,5 +1,5 @@
 "use strict";
-
+var api = require('etherscan-api').init('H71M9JNYQTQE1WW7AZFTHDCP7GSGVXUYAF');
 const ccxt = require('ccxt'),
   settings = require('./credentials.json')
 const asTable = require('as-table').configure({
@@ -47,21 +47,49 @@ async function balance() {
   } catch (e) {
 
     if (e instanceof ccxt.DDoSProtection || e.message.includes('ECONNRESET')) {
-      log.bright.yellow('[DDoS Protection] ' + e.message)
+      log.bright.red('[DDoS Protection] ' + e.message)
     } else if (e instanceof ccxt.RequestTimeout) {
-      log.bright.yellow('[Request Timeout] ' + e.message)
+      log.bright.blue('[Request Timeout] ' + e.message)
     } else if (e instanceof ccxt.AuthenticationError) {
-      log.bright.yellow('[Authentication Error] ' + e.message)
+      log.bright.red('[Authentication Error] ' + e.message)
     } else if (e instanceof ccxt.ExchangeNotAvailable) {
       log.bright.yellow('[Exchange Not Available Error] ' + e.message)
     } else if (e instanceof ccxt.ExchangeError) {
       log.bright.yellow('[Exchange Error] ' + e.message)
     } else if (e instanceof ccxt.NetworkError) {
-      log.bright.yellow('[Network Error] ' + e.message)
+      log.bright.red('[Network Error] ' + e.message)
     } else {
       throw e;
     }
   }
 }
 
+//print exchange balances
 balance()
+
+
+// check wallet balance on ethereum
+function ethBalance (wallet){
+  var balance = api.account.balance(wallet);
+  balance.then(function(balanceData){
+    var result;
+    result = parseFloat(balanceData.result);
+    result = result * .000000000000000001;
+    console.log('Wallet Balance: ', result.toFixed(2), ' ETH');
+  });
+
+}
+
+//set wallet Address
+var wallet1 = '0x86587327a9dbea6ef2d4fbc142be241801b858b2';
+
+//check wallet balance
+ethBalance(wallet1);
+
+var gas = api.proxy.eth_gasPrice();
+
+gas.then(function(gasPrice){
+  var result;
+  result = gasPrice.result;
+  console.log('Ether Gas Price: ', result);
+});
