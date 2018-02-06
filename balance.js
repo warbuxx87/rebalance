@@ -16,7 +16,7 @@ let sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms))
 
 const enableRateLimit = true
 
-async function exchangeBalances() {
+async function connect() {
 
   try {
 
@@ -33,16 +33,29 @@ async function exchangeBalances() {
       await exchange.loadMarkets()
 
       // check the balance
-      if (exchange.apiKey) {
-        let balance = await exchange.fetchBalance()
-        console.log(exchange.id, balance['free'])
-      }
+      //if (exchange.apiKey) {
+      //  let balance = await exchange.fetchBalance()
+        //console.log(exchange.id, balance['free'])
+    //  }
 
       return exchange
     })), 'id')
 
     // when all of them are ready, do your other things
     console.log('Loaded exchanges:', Object.keys(exchanges).join(', '))
+
+
+    let bitfinex = await exchanges.bitfinex.fetchBalance();
+    console.log('Bitfinex : ', bitfinex['free'].BTC, ' BTC | $', bitfinex['free'].USD, ' USD');
+
+    let bittrex = await exchanges.bittrex.fetchBalance();
+    console.log('Bittrex : ', bittrex['free'].BTC, ' BTC | $', bittrex['free'].USDT, ' USDT');
+
+    let binance = await exchanges.binance.fetchBalance();
+    console.log('Binance : ', binance['free'].BTC, ' BTC | $', binance['free'].USDT, ' USDT');
+
+    let quadriga = await exchanges.quadrigacx.fetchBalance();
+    console.log('QuadrigaCX : ', quadriga['free'].BTC, ' BTC | $', quadriga['free'].USD, ' USD');
 
   } catch (e) {
 
@@ -64,32 +77,32 @@ async function exchangeBalances() {
   }
 }
 
-//get all exchange balances
-exchangeBalances()
+//connect to all exchanges
+connect()
 
 
-// check wallet balance on ethereum
-function ethBalance (wallet){
-  var balance = api.account.balance(wallet);
-  balance.then(function(balanceData){
-    var result;
-    result = parseFloat(balanceData.result);
-    result = result * .000000000000000001;
-    console.log('Wallet Balance: ', result.toFixed(2), ' ETH');
-  });
-
-}
-
-//set wallet Address
-var wallet1 = '0x86587327a9dbea6ef2d4fbc142be241801b858b2';
-
-//check wallet balance
-ethBalance(wallet1);
-
-var gas = api.proxy.eth_gasPrice();
-
-gas.then(function(gasPrice){
-  var result;
-  result = gasPrice.result;
-  console.log('Ether Gas Price: ', result);
-});
+// // check wallet balance on ethereum
+// function ethBalance (wallet){
+//   var balance = api.account.balance(wallet);
+//   balance.then(function(balanceData){
+//     var result;
+//     result = parseFloat(balanceData.result);
+//     result = result * .000000000000000001;
+//     console.log('Wallet Balance: ', result.toFixed(2), ' ETH');
+//   });
+//
+// }
+//
+// //set wallet Address
+// var wallet1 = '0x86587327a9dbea6ef2d4fbc142be241801b858b2';
+//
+// //check wallet balance
+// ethBalance(wallet1);
+//
+// var gas = api.proxy.eth_gasPrice();
+//
+// gas.then(function(gasPrice){
+//   var result;
+//   result = gasPrice.result;
+//   console.log('Ether Gas Price: ', result);
+// });
