@@ -46,16 +46,16 @@ async function connect() {
 
 
     let bitfinex = await exchanges.bitfinex.fetchBalance();
-    console.log('Bitfinex : ', bitfinex['free'].BTC, ' BTC | $', bitfinex['free'].USD, ' USD');
+    log.bright.green('Bitfinex : ', bitfinex['free'].BTC, ' BTC | $', bitfinex['free'].USD, ' USD');
 
     let bittrex = await exchanges.bittrex.fetchBalance();
-    console.log('Bittrex : ', bittrex['free'].BTC, ' BTC | $', bittrex['free'].USDT, ' USDT');
+    log.bright.blue('Bittrex : ', bittrex['free'].BTC, ' BTC | $', bittrex['free'].USDT, ' USDT');
 
     let binance = await exchanges.binance.fetchBalance();
-    console.log('Binance : ', binance['free'].BTC, ' BTC | $', binance['free'].USDT, ' USDT');
+    log.bright.yellow('Binance : ', binance['free'].BTC, ' BTC | $', binance['free'].USDT, ' USDT');
 
     let quadriga = await exchanges.quadrigacx.fetchBalance();
-    console.log('QuadrigaCX : ', quadriga['free'].BTC, ' BTC | $', quadriga['free'].USD, ' USD');
+    log.bright.red('QuadrigaCX : ', quadriga['free'].BTC, ' BTC | $', quadriga['free'].USD, ' USD');
 
   } catch (e) {
 
